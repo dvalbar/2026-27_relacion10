@@ -70,15 +70,20 @@ session_start();
 $acl = new ACLBD($servidor, $usuario, $password, $baseDatos);
 $acceso = new Acceso();
 
+/**
+ * Cread al menos tres roles: Para un comprador (puede realizar compras), un administrativo
+ * (puede realizar compras, acceso a CRUDS, salvo el de usuarios) y un administrador
+ * (acceso a todos los CRUDS, no puede realizar compras)
+ */
+
 // Roles y usuarios de la ACLBD
 
 // Roles
-$acl->anadirRole("normales", []);
-$acl->anadirRole("profesores", [1 => true, 2 => true]);
-$acl->anadirRole("administradores", [1 => true, 2 => true, 3 => true]);
+$acl->anadirRole("comprador", [8 => true]);                 // Permiso 8: Puede realizar una compra.
+$acl->anadirRole("administrativo", [8 => true, 9 => true]); // Permiso 9: puede configurar elementos (puede acceder al CRUD (modificar, borrar, añadir) de los elementos, como productos, compras, etc, excepto a usuarios, que tiene su permiso propio)
+$acl->anadirRole("administrador", [9 => true, 10 => true]); // Permiso 10: puede ver y configurar los usuarios (modificar, borrar, etc).
 
 // Usuarios
-$acl->anadirUsuario("Alumno", "alumno", "alumno", $acl->getCodRole("normales"));
-$acl->anadirUsuario("Profesor", "profesor", "profesor", $acl->getCodRole("profesores"));
-$acl->anadirUsuario("David Valverde", "david", "david", $acl->getCodRole("administradores"));
-$acl->anadirUsuario("Vicente Tejero", "vicente", "vicente", $acl->getCodRole("profesores"));
+$acl->anadirUsuario("Administrativo", "administrativo", "administrativo", $acl->getCodRole("administrativo"));
+$acl->anadirUsuario("Administrador", "admin", "admin", $acl->getCodRole("administrador"));
+$acl->anadirUsuario("Usuario", "usuario", "usuario", $acl->getCodRole("comprador"));
