@@ -68,7 +68,7 @@ function inicioCuerpo(string $cabecera, array $barraUbi = []) // $barraUbi es un
                 <!-- Si hemos iniciado sesión aparece el Usuario y un enlace para cerrar la sesión -->
                 <?php if ($acceso->hayUsuario()) { ?>
                     Usuario: <?php echo htmlspecialchars($acceso->getNombre()); ?>
-                    | <a href="/aplicacion/acceso/loggout.php">Cerrar sesión</a>
+                    | <a href="/aplicacion/acceso/logout.php">Cerrar sesión</a>
                 <?php } else { ?>
                     <!-- Si no hemos iniciado sesión aparece el enlace para iniciar sesión -->
                     <a href="/aplicacion/acceso/login.php">Iniciar sesión</a>
@@ -84,19 +84,12 @@ function inicioCuerpo(string $cabecera, array $barraUbi = []) // $barraUbi es un
 
                     <!-- Cualquier usuario validado puede entrar en estas páginas -->
                     <?php if ($acceso->hayUsuario()) { ?>
-                        <li><a href="/aplicacion/personalizar/index.php">Página Principal</a></li>
-                        <li><a href="/aplicacion/texto/verTextos.php">Textos</a></li>
-                    <?php } ?>
-
-                    <!-- Solo si tiene el permiso 1 puede ir a personalizar -->
-                    <?php if ($acceso->puedePermiso(1)) { ?>
-                        <li><a href="/aplicacion/personalizar/personalizar.php">Personalizar Página</a></li>
-                    <?php } ?>
-
-                    <!-- Relación 9 -->
-                    <!-- Solo si se ha iniciado sesión con un usuario con permiso 2 -->
-                    <?php if ($acceso->puedePermiso(2)) { ?>
-                        <li><a href="/aplicacion/usuarios/index.php">Tabla Usuarios</a></li>
+                        <li><a href="/index.php">Mi perfil</a></li>
+                        <li><a href="/index.php">Productos</a></li>
+                        <li><a href="/index.php">Categorías</a></li>
+                        <li><a href="/index.php">Usuarios</a></li>
+                        <li><a href="/index.php">Mis compras</a></li>
+                        <li><a href="/index.php">Cesta de la compra</a></li>
                     <?php } ?>
                 </ul>
             </div>

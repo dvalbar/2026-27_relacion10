@@ -1,0 +1,30 @@
+-- ACL
+
+SET NAMES utf8mb4;
+
+CREATE TABLE acl_roles (
+    cod_acl_role INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    nombre       VARCHAR(30) NOT NULL UNIQUE,
+    perm1  TINYINT(1) NOT NULL DEFAULT 0,
+    perm2  TINYINT(1) NOT NULL DEFAULT 0,
+    perm3  TINYINT(1) NOT NULL DEFAULT 0,
+    perm4  TINYINT(1) NOT NULL DEFAULT 0,
+    perm5  TINYINT(1) NOT NULL DEFAULT 0,
+    perm6  TINYINT(1) NOT NULL DEFAULT 0,
+    perm7  TINYINT(1) NOT NULL DEFAULT 0,
+    perm8  TINYINT(1) NOT NULL DEFAULT 0,
+    perm9  TINYINT(1) NOT NULL DEFAULT 0,
+    perm10 TINYINT(1) NOT NULL DEFAULT 0
+);
+
+CREATE TABLE acl_usuarios (
+    cod_acl_usuario INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    nick         VARCHAR(50) NOT NULL UNIQUE,
+    nombre       VARCHAR(50) NOT NULL DEFAULT '',
+    contrasenia  VARCHAR(64) NOT NULL,
+    cod_acl_role INT NOT NULL,
+    borrado      TINYINT(1) NOT NULL DEFAULT 0,
+    FOREIGN KEY (cod_acl_role) REFERENCES acl_roles (cod_acl_role)
+        ON UPDATE CASCADE
+);
+
