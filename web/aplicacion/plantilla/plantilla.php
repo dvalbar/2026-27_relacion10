@@ -79,17 +79,30 @@ function inicioCuerpo(string $cabecera, array $barraUbi = []) // $barraUbi es un
             <!-- Depende de los permisos del usuario verá o no algunas páginas -->
             <div id="barraMenu">
                 <ul>
-                    <!-- Inicio la puede ver cualquier persona (incluso si no se ha iniciado sesión) -->
+                    <!-- Inicio la puede ver cualquier persona -->
                     <li><a href="/index.php">Inicio</a></li>
 
-                    <!-- Cualquier usuario validado puede entrar en estas páginas -->
                     <?php if ($acceso->hayUsuario()) { ?>
-                        <li><a href="/index.php">Mi perfil</a></li>
-                        <li><a href="/index.php">Productos</a></li>
-                        <li><a href="/index.php">Categorías</a></li>
-                        <li><a href="/index.php">Usuarios</a></li>
-                        <li><a href="/index.php">Mis compras</a></li>
-                        <li><a href="/index.php">Cesta de la compra</a></li>
+                        <!-- Cualquier usuario validado -->
+                        <li><a href="/aplicacion/perfil/index.php">Mi perfil</a></li>
+                        <li><a href="/aplicacion/compras/index.php">Mis compras</a></li>
+
+                        <!-- Permiso 8: comprar -->
+                        <?php if ($acceso->puedePermiso(8)) { ?>
+                            <li><a href="/aplicacion/cesta/index.php">Cesta de la compra</a></li>
+                        <?php } ?>
+
+                        <!-- Permiso 9: configurar elementos -->
+                        <?php if ($acceso->puedePermiso(9)) { ?>
+                            <li><a href="/aplicacion/productos/index.php">Productos</a></li>
+                            <li><a href="/aplicacion/categorias/index.php">Categorías</a></li>
+                        <?php } ?>
+
+                        <!-- Permiso 10: usuarios -->
+                        <?php if ($acceso->puedePermiso(10)) { ?>
+                            <li><a href="/aplicacion/usuarios/index.php">Usuarios</a></li>
+                        <?php } ?>
+
                     <?php } ?>
                 </ul>
             </div>

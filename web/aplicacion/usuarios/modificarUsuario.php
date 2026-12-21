@@ -9,8 +9,8 @@ if (!$acceso->hayUsuario()) {
     exit;
 }
 
-// Con usuario pero sin el permiso 2 y 3 redirecciono a la página de error
-if (!$acceso->puedePermiso(2) || !$acceso->puedePermiso(3)) {
+// Con usuario pero sin el permiso 10 redirecciono a la página de error
+if (!$acceso->puedePermiso(10)) {
     paginaError("No tienes permisos para acceder a esta página", []);
     exit;
 }
