@@ -82,10 +82,10 @@ INSERT INTO categorias (cod_categoria, descripcion) VALUES
 (4, 'Arquitectura');
 
 INSERT INTO productos (cod_categoria, nombre, fabricante, fecha_alta, unidades,
-                       precio_base, iva, precio_iva, precio_venta) VALUES
-(1, 'Camión de bomberos',   'LEGO', '2026-01-15', 12, 20.00, 21,  4.20,  24.20),
-(1, 'Comisaría de policía', 'LEGO', '2026-02-10',  6, 50.00, 21, 10.50,  60.50),
-(2, 'Coche de carreras',    'LEGO', '2026-03-02',  8, 40.00, 21,  8.40,  48.40),
-(2, 'Grúa móvil',           'LEGO', '2026-04-20',  4, 90.00, 21, 18.90, 108.90),
-(3, 'Caja de ladrillos',    'LEGO', '2026-05-05', 25, 30.00, 21,  6.30,  36.30),
-(4, 'Torre Eiffel',         'LEGO', '2026-06-18',  3,100.00, 21, 21.00, 121.00);
+                       precio_base, iva, precio_iva, precio_venta, foto) VALUES
+(1, 'Camión de bomberos',   'LEGO', '2026-01-15', 12, 20.00, 21,  4.20,  24.20, 'camionDeBomberos.jpg'),
+(1, 'Comisaría de policía', 'LEGO', '2026-02-10',  6, 50.00, 21, 10.50,  60.50, 'comisaria.jpg'),
+(2, 'Coche de carreras',    'LEGO', '2026-03-02',  8, 40.00, 21,  8.40,  48.40, 'cocheDeCarreras.png'),
+(2, 'Grúa móvil',           'LEGO', '2026-04-20',  4, 90.00, 21, 18.90, 108.90, 'gruaMovil.jpg'),
+(3, 'Caja de ladrillos',    'LEGO', '2026-05-05', 25, 30.00, 21,  6.30,  36.30, 'cajaLadrillos.jpg'),
+(4, 'Torre Eiffel',         'LEGO', '2026-06-18',  3,100.00, 21, 21.00, 121.00, 'torreEiffel.png');

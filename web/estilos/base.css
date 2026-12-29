@@ -1,266 +1,333 @@
 @charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap");
 
-/* Estilos Generales y Reset Básico */
+/* Colores de piezas: rojo #d01012, amarillo #ffcf00, azul #0055bf, oscuro #1b2a34 */
+
+/* ===== General ===== */
 * {
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
     margin: 0;
     padding: 0;
+    font-family: "Nunito", Arial, sans-serif;
 }
 
 body {
-    background-color: rgb(255, 255, 204);
-    /* Amarillo claro seguro (#FFFFCC) */
+    background-color: #dfe7ee;
+    background-image: radial-gradient(circle, #cbd6e0 30%, transparent 32%);
+    background-size: 24px 24px;
+    color: #1b2a34;
     font-size: 16px;
-    color: #333333;
     line-height: 1.6;
 }
 
-#documento {
-    margin: 40px auto;
-    padding: 24px;
-    background-color: rgb(153, 204, 255);
-    /* Azul claro seguro (#99CCFF) */
-    width: 100%;
-    max-width: 1300px;
-    /* Aumentar tamaño para la barra ubicación */
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+h1,
+h3,
+h4 {
+    font-family: "Fredoka", Arial, sans-serif;
 }
 
-/* Cabecera (NUEVO COLOR SEGURO: Azul Marino Profundo) */
+h3 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 6px;
+}
+
+#documento {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #f7f8f9;
+    border-radius: 12px;
+}
+
+a {
+    color: #0055bf;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Cabecera con "tacos" de pieza ===== */
 header {
-    background-color: rgb(0, 51, 102);
-    /* Azul marino seguro (#003366) */
-    padding: 15px 20px;
-    border-radius: 8px;
     display: flex;
     align-items: center;
     gap: 20px;
+    margin-top: 14px;
+    padding: 16px 24px;
+    background-color: #d01012;
+    color: white;
+    border-bottom: 8px solid #9c0b0d;
+    border-radius: 6px;
+    position: relative;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 100%;
+    height: 12px;
+    background: linear-gradient(90deg, transparent 8px, #d01012 8px, #d01012 40px, transparent 40px);
+    background-size: 56px 12px;
 }
 
 header .logo {
-    height: 90px;
-    /* Aumentado de 50px a 90px para que destaque */
-    width: auto;
-    /* Mantiene la proporción original sin deformar */
+    height: 80px;
     max-width: 200px;
-    /* Margen seguro por si el logo es muy horizontal */
     object-fit: contain;
-    /* Garantiza que el logo se vea completo */
+    background-color: white;
     border-radius: 8px;
-    /* Mantiene el diseño circular */
-    background-color: rgba(255, 255, 255, 0.15);
-    /* Un sutil fondo blanco translúcido por si el logo es oscuro */
     padding: 4px;
-    /* Pequeño espacio interno para que el logo respire dentro del círculo */
-    transition: transform 0.2s ease;
-}
-
-header .logo:hover {
-    transform: scale(1.05);
 }
 
 header #titulo {
-    font-size: 1.6em;
-    font-weight: bold;
-    color: rgb(255, 255, 255);
-    /* Texto blanco seguro (#FFFFFF) para contrastar con el azul marino */
+    font-size: 30px;
 }
 
-/* Barra de Login */
 #barraLogin {
-    padding: 5px 0;
     text-align: right;
+    padding: 8px 0;
 }
 
-/* Menús de Navegación */
+/* ===== Menú ===== */
 #barraMenu ul {
     display: flex;
     flex-wrap: wrap;
-    list-style-type: none;
-    background: rgba(255, 255, 255, 0.4);
-    padding: 10px 15px;
-    margin: 15px 0;
+    gap: 8px;
+    list-style: none;
+    padding: 8px;
+    background-color: #ffcf00;
     border-radius: 8px;
-    gap: 10px;
-}
-
-#barraMenu li {
-    padding: 0;
 }
 
 #barraMenu a {
-    text-decoration: none;
-    color: rgb(0, 51, 102);
-    /* Texto azul marino seguro */
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    display: block;
+    padding: 6px 14px;
+    color: #1b2a34;
+    border-radius: 6px;
 }
 
 #barraMenu a:hover {
-    background-color: rgb(255, 255, 255);
-    /* Fondo blanco seguro al pasar el ratón */
-    color: rgb(0, 102, 204);
-    /* Texto azul brillante seguro (#0066CC) */
+    background-color: #1b2a34;
+    color: white;
+    text-decoration: none;
 }
 
-/* Título de Ubicación */
-#documento h4 {
-    letter-spacing: 0.5px;
-    margin-top: 15px;
-    margin-bottom: 5px;
+/* ===== Barra de ubicación ===== */
+#documento>h4 {
+    display: none;
 }
 
-/* Barra de Ubicación (Breadcrumbs) */
 #barraUbi {
-    background-color: rgba(255, 255, 255, 0.25);
-    padding: 10px 15px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    font-size: 0.95em;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+/* ===== Cajas ===== */
+section,
+form:not(article form) {
+    background-color: white;
+    border: 1px solid #d5dce3;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 14px 0;
+}
+
+section form {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ===== Tarjetas (inicio y cesta) ===== */
+div:has(> article) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 30px 20px;
+    padding-top: 12px;
+}
+
+div:has(> article)>br {
+    display: none;
+}
+
+/* Total, errores y formulario de pago ocupan toda la fila */
+div:has(> article)>p,
+div:has(> article)>form {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+article {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 16px;
+    background-color: white;
+    border: 2px solid #1b2a34;
+    border-radius: 10px;
+}
+
+/* Los dos tacos de arriba de cada tarjeta */
+article::before,
+article::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    width: 44px;
+    height: 10px;
+    background-color: #1b2a34;
+    border-radius: 4px 4px 0 0;
+}
+
+article::before {
+    left: 24px;
+}
+
+article::after {
+    left: 84px;
+}
+
+article img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+article h4 {
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+article form {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
 }
 
-#barraUbi a {
-    text-decoration: none;
-    color: rgb(0, 51, 153);
-    /* Azul clásico seguro (#003399) */
-    font-weight: bold;
-    transition: color 0.2s ease;
+/* ===== Formularios ===== */
+input,
+select {
+    padding: 6px 10px;
+    margin: 4px 6px 4px 0;
+    border: 2px solid #b9c4ce;
+    border-radius: 6px;
+    background-color: white;
 }
 
-#barraUbi a:hover {
-    color: rgb(0, 0, 102);
-    /* Azul oscuro seguro (#000066) */
-    text-decoration: underline;
+article input {
+    width: 60px;
+    margin: 0;
 }
 
-/* Botones genéricos (Optimizados con los nuevos tonos azules) */
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #ffcf00;
+}
+
+button,
+input[type="submit"],
 .boton {
-    display: inline-block;
-    background-color: rgb(0, 51, 153);
-    /* Azul seguro (#003399) */
+    padding: 8px 16px;
+    background-color: #0055bf;
+    color: white;
+    font-weight: bold;
     border: none;
-    border-radius: 8px;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    border-bottom: 4px solid #003a85;
+    border-radius: 6px;
     cursor: pointer;
 }
 
-.boton a,
-.boton a:visited {
-    display: inline-block;
-    padding: 8px 16px;
-    text-decoration: none;
-    color: rgb(255, 255, 255);
-    /* Blanco seguro */
-    font-weight: bold;
+button:hover,
+input[type="submit"]:hover,
+.boton:hover {
+    background-color: #006be8;
 }
 
-.boton:hover,
-.boton a:hover {
-    background-color: rgb(0, 153, 255);
-    /* Azul cielo brillante seguro (#0099FF) */
-    color: rgb(255, 255, 255);
+button:active {
+    transform: translateY(2px);
 }
 
-/* Tablas */
-.tabla {
+button[name="comprar"],
+button[name="finalizar"] {
+    background-color: #00852b;
+    border-bottom-color: #005c1e;
+}
+
+button[name="quitar"],
+button[name="borrar_filtro"] {
+    background-color: #6b7a87;
+    border-bottom-color: #4a5661;
+}
+
+.boton a {
+    color: white;
+}
+
+.for_texto {
     width: 100%;
+}
+
+/* ===== Tablas ===== */
+table {
+    width: 100%;
+    margin: 14px 0;
     border-collapse: collapse;
     background-color: white;
-    margin: 20px 0;
-    border-radius: 8px;
-    overflow: hidden;
 }
 
-.tabla th {
-    background-color: rgb(0, 102, 153);
-    /* Azul verdoso seguro (#006699) */
+th {
+    padding: 10px;
+    background-color: #1b2a34;
     color: white;
-    padding: 12px;
-    text-align: center;
-    text-transform: uppercase;
-    font-weight: bold;
-    border: 1px solid rgb(0, 51, 102);
+    text-align: left;
 }
 
-.tabla td {
-    padding: 12px;
-    text-align: center;
-    vertical-align: middle;
-    border: 1px solid rgb(0, 51, 102);
+td {
+    padding: 10px;
+    border-bottom: 1px solid #d5dce3;
 }
 
-.tabla tr.par {
-    background-color: rgb(51, 51, 51);
-    /* Gris oscuro seguro (#333333) en lugar de negro puro */
-    color: white;
+tr:hover td {
+    background-color: #fff4bf;
 }
 
-.tabla tr.impar {
-    background-color: #f8f9fa;
+td a {
+    margin-right: 10px;
 }
 
-.tabla tbody tr:hover {
-    background-color: rgb(255, 255, 204);
-    color: #333333;
-}
-
-/* Formularios y Errores */
-.for_texto {
-    border: 1px solid rgb(0, 51, 153);
-    background-color: white;
-    padding: 8px 12px;
-    margin: 8px 0;
-    border-radius: 8px;
-    outline: none;
-    width: 100%;
-}
-
+/* ===== Errores y pie ===== */
 .error {
-    background-color: #fff5f5;
-    color: #e53e3e;
-    border: 1px solid #fed7d7;
-    padding: 12px;
-    border-radius: 8px;
-    margin: 15px 0;
+    padding: 10px;
+    margin: 8px 0;
+    background-color: #ffecec;
+    color: #9c0b0d;
+    border-left: 6px solid #d01012;
     font-weight: bold;
 }
 
-/* Enlaces sueltos en el contenido */
-#documento a:not([class]):not(#barraMenu a):not(#barraUbi a) {
-    color: rgb(0, 51, 153);
-    font-weight: bold;
-    text-decoration: none;
-}
-
-#documento a:not([class]):not(#barraMenu a):not(#barraUbi a):hover {
-    text-decoration: underline;
-}
-
-/* Pie de página */
 footer {
-    background-color: rgb(0, 51, 102);
-    color: white;
-    padding: 15px 20px;
-    border-radius: 8px;
     margin-top: 30px;
+    padding: 14px;
+    background-color: #1b2a34;
+    color: white;
     text-align: center;
+    border-radius: 6px;
 }
 
 footer hr {
-    border: 0;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.2);
-    margin: 0 auto 10px auto;
-}
-
-footer div {
-    font-size: 0.95em;
-    font-weight: bold;
+    display: none;
 }
