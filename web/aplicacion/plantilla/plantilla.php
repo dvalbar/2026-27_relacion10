@@ -85,10 +85,9 @@ function inicioCuerpo(string $cabecera, array $barraUbi = []) // $barraUbi es un
                     <?php if ($acceso->hayUsuario()) { ?>
                         <!-- Cualquier usuario validado -->
                         <li><a href="/aplicacion/perfil/index.php">Mi perfil</a></li>
-                        <li><a href="/aplicacion/compras/index.php">Mis compras</a></li>
-
                         <!-- Permiso 8: comprar -->
                         <?php if ($acceso->puedePermiso(8)) { ?>
+                            <li><a href="/aplicacion/compras/index.php">Mis compras</a></li>
                             <li><a href="/aplicacion/cesta/index.php">Cesta de la compra</a></li>
                         <?php } ?>
 

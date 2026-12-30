@@ -15,9 +15,9 @@ $bd = conectarBD();
 
 // Generar la consulta para la tabla
 $sentSelect = "*";
-$sentFrom = " cons_productos";
+$sentFrom = " cons_productos"; // Vista de la BD
 $sentWhere = "borrado = 0";
-$sentOrder = "nombre";
+$sentOrder = "";
 
 // Construir sentencia SQL
 $sentencia = "SELECT $sentSelect " .
@@ -49,10 +49,10 @@ while ($fila = mysqli_fetch_assoc($consulta)) {
 }
 
 // Dibuja la plantilla de la vista
-inicioCabecera("INICIO");
+inicioCabecera("LEGO STORE");
 cabecera();
 finCabecera();
-inicioCuerpo("INICIO", $barraUbi);
+inicioCuerpo("LEGO STORE", $barraUbi);
 cuerpo($acceso, $productos);  // Llamo a la vista
 finCuerpo();
 // **********************************************************
@@ -65,8 +65,8 @@ function cuerpo(Acceso $acceso, array $productos)
 {
 ?>
     <br>
-    <h3>Bienvenido.</h3>
-    <p>Productos de la tienda</p>
+    <h3>Bienvenidos a LEGO STORE</h3>
+    <p>Descubre nuestro catálogo de sets para todas las edades</p>
     <br>
     <div>
         <?php

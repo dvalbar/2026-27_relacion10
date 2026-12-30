@@ -190,7 +190,6 @@ function cuerpo(array $productos, array $categorias, array $filtro, ?array $resu
     <?php } ?>
 
     <section>
-        <h4>Filtro</h4>
         <form action="" method="post">
             <label>Nombre: <input type="text" name="nombre" value="<?php echo htmlspecialchars($filtro["nombre"]); ?>"></label>
 

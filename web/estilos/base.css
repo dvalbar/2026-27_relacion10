@@ -1,212 +1,263 @@
 @charset "UTF-8";
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap");
 
-/* Colores de piezas: rojo #d01012, amarillo #ffcf00, azul #0055bf, oscuro #1b2a34 */
+/* ==========================================================
+   Tienda de ladrillos
+   Blanco y gris, azul marino y un toque amarillo
+   ========================================================== */
+/* ----------------------------------------------------------
+   ÍNDICE
+   1. Colores
+   2. Base
+   3. Cabecera, menú y ubicación
+   4. Cajas y tarjetas
+   5. Formularios y botones
+   6. Tablas
+   7. Errores y pie
+   8. Pantallas pequeñas
+   9. Detalles de ladrillo
+   10. Medidas comunes
+   11. Formularios en horizontal y en vertical
+   El orden importa: las reglas de abajo pisan a las de arriba
+   ---------------------------------------------------------- */
 
-/* ===== General ===== */
+/* ===== 1. Colores ===== */
+:root {
+    --marino: #13294b;
+    --azul: #1f5fbf;
+    --azul-os: #174a96;
+    --amarillo: #f2c200;
+    --rojo: #b42318;
+    --rojo-os: #8c1b12;
+    --verde: #1a7f45;
+    --verde-os: #136135;
+    --fondo: #f5f6f8;
+    --tinta: #1c2430;
+    --gris: #5c6675;
+    --linea: #dde1e7;
+    --sombra: 0 4px 14px rgba(19, 41, 75, 0.1);
+}
+
+/* ===== 2. Base ===== */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: "Nunito", Arial, sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
 }
 
 body {
-    background-color: #dfe7ee;
-    background-image: radial-gradient(circle, #cbd6e0 30%, transparent 32%);
-    background-size: 24px 24px;
-    color: #1b2a34;
+    background: var(--fondo);
+    color: var(--tinta);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.5;
 }
 
+/* Títulos */
 h1,
 h3,
 h4 {
-    font-family: "Fredoka", Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--marino);
 }
 
 h3 {
+    margin: 16px 0;
+    padding-bottom: 8px;
     font-size: 26px;
-    margin-bottom: 10px;
+    border-bottom: 1px solid var(--linea);
+}
+
+h4 {
+    font-size: 18px;
 }
 
 p {
     margin-bottom: 6px;
 }
 
+/* Contenedor de toda la página */
 #documento {
-    max-width: 1200px;
-    margin: 30px auto;
-    padding: 20px;
-    background-color: #f7f8f9;
-    border-radius: 12px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 20px;
 }
 
+/* Enlaces */
 a {
-    color: #0055bf;
-    font-weight: bold;
+    color: var(--azul);
+    font-weight: 600;
     text-decoration: none;
 }
 
 a:hover {
+    color: var(--azul-os);
     text-decoration: underline;
 }
 
-/* ===== Cabecera con "tacos" de pieza ===== */
+/* ===== 3. Cabecera, menú y ubicación ===== */
 header {
     display: flex;
     align-items: center;
     gap: 20px;
-    margin-top: 14px;
     padding: 16px 24px;
-    background-color: #d01012;
-    color: white;
-    border-bottom: 8px solid #9c0b0d;
-    border-radius: 6px;
-    position: relative;
-}
-
-header::before {
-    content: "";
-    position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 100%;
-    height: 12px;
-    background: linear-gradient(90deg, transparent 8px, #d01012 8px, #d01012 40px, transparent 40px);
-    background-size: 56px 12px;
+    background: var(--marino);
+    border-bottom: 4px solid var(--amarillo);
+    border-radius: 6px 6px 0 0;
 }
 
 header .logo {
-    height: 80px;
-    max-width: 200px;
+    height: 64px;
+    max-width: 180px;
     object-fit: contain;
-    background-color: white;
-    border-radius: 8px;
-    padding: 4px;
+    padding: 6px;
+    background: white;
+    border-radius: 4px;
 }
 
 header #titulo {
     font-size: 30px;
+    font-weight: 700;
+    color: white;
 }
 
+/* Barra de login */
 #barraLogin {
+    padding: 10px 0;
     text-align: right;
-    padding: 8px 0;
+    font-size: 14px;
+    color: var(--gris);
 }
 
-/* ===== Menú ===== */
+/* Menú */
 #barraMenu ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
     list-style: none;
-    padding: 8px;
-    background-color: #ffcf00;
-    border-radius: 8px;
+    background: white;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
 }
 
 #barraMenu a {
     display: block;
-    padding: 6px 14px;
-    color: #1b2a34;
-    border-radius: 6px;
+    padding: 10px 20px;
+    color: var(--marino);
+    border-bottom: 3px solid transparent;
 }
 
 #barraMenu a:hover {
-    background-color: #1b2a34;
-    color: white;
+    background: var(--fondo);
+    border-bottom-color: var(--azul);
     text-decoration: none;
 }
 
-/* ===== Barra de ubicación ===== */
+/* Barra de ubicación */
 #documento>h4 {
     display: none;
 }
 
 #barraUbi {
-    margin: 12px 0;
+    margin: 16px 0 6px 0;
     font-size: 14px;
+    color: var(--gris);
 }
 
-/* ===== Cajas ===== */
+/* ===== 4. Cajas y tarjetas ===== */
+/* Cajas blancas */
 section,
 form:not(article form) {
-    background-color: white;
-    border: 1px solid #d5dce3;
-    border-radius: 10px;
-    padding: 18px;
-    margin: 14px 0;
+    background: white;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+    padding: 20px;
+    margin: 16px 0;
 }
 
-section form {
-    border: none;
+section h4 {
+    margin-bottom: 8px;
+}
+
+section form:not(article form) {
     padding: 0;
     margin: 0;
+    background: none;
+    border: none;
 }
 
-/* ===== Tarjetas (inicio y cesta) ===== */
+/* Rejilla de tarjetas (inicio y cesta) */
 div:has(> article) {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 30px 20px;
-    padding-top: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 20px;
+    padding-top: 8px;
 }
 
 div:has(> article)>br {
     display: none;
 }
 
-/* Total, errores y formulario de pago ocupan toda la fila */
 div:has(> article)>p,
 div:has(> article)>form {
     grid-column: 1 / -1;
     margin: 0;
 }
 
+/* Tarjeta de producto */
 article {
     display: flex;
     flex-direction: column;
-    position: relative;
-    padding: 16px;
-    background-color: white;
-    border: 2px solid #1b2a34;
-    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 16px;
+    background: white;
+    border: 1px solid var(--linea);
+    border-radius: 6px;
 }
 
-/* Los dos tacos de arriba de cada tarjeta */
-article::before,
-article::after {
-    content: "";
-    position: absolute;
-    bottom: 100%;
-    width: 44px;
-    height: 10px;
-    background-color: #1b2a34;
-    border-radius: 4px 4px 0 0;
+article:hover {
+    box-shadow: var(--sombra);
 }
 
-article::before {
-    left: 24px;
-}
-
-article::after {
-    left: 84px;
+article>*:not(img) {
+    margin-left: 16px;
+    margin-right: 16px;
 }
 
 article img {
     width: 100%;
-    height: 180px;
+    height: 200px;
+    margin-bottom: 12px;
+    padding: 16px;
     object-fit: contain;
-    margin-bottom: 10px;
+    border-bottom: 1px solid var(--linea);
 }
 
 article h4 {
-    font-size: 19px;
-    line-height: 1.3;
+    font-size: 18px;
 }
 
+article p {
+    font-size: 15px;
+    color: var(--gris);
+}
+
+/* En la cesta, el nombre va justo después de la imagen */
+article img+p {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--tinta);
+}
+
+/* Precio o importe */
+article>p:last-of-type {
+    margin-top: 6px;
+    color: var(--tinta);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Formulario dentro de la tarjeta */
 article form {
     display: flex;
     flex-wrap: wrap;
@@ -216,64 +267,135 @@ article form {
     padding-top: 10px;
 }
 
-/* ===== Formularios ===== */
-input,
-select {
-    padding: 6px 10px;
-    margin: 4px 6px 4px 0;
-    border: 2px solid #b9c4ce;
-    border-radius: 6px;
-    background-color: white;
+article form label {
+    font-size: 14px;
 }
 
-article input {
-    width: 60px;
-    margin: 0;
+article form button {
+    flex: 1;
+}
+
+/* Total de la cesta */
+div:has(> article)>p:first-of-type {
+    padding: 14px 20px;
+    background: white;
+    color: var(--marino);
+    font-size: 24px;
+    font-weight: 700;
+    text-align: right;
+    border: 1px solid var(--linea);
+    border-top: 3px solid var(--marino);
+    border-radius: 6px;
+}
+
+/* Error en la cesta */
+div:has(> article)>p:nth-of-type(2) {
+    padding: 12px 16px;
+    background: #fdecea;
+    color: var(--rojo-os);
+    font-weight: 600;
+    border-left: 4px solid var(--rojo);
+}
+
+/* Formulario de pago */
+div:has(> article)>form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+}
+
+/* ===== 5. Formularios y botones ===== */
+/* Campos */
+label {
+    font-weight: 600;
+}
+
+input,
+select {
+    margin: 4px 6px 4px 0;
+    padding: 8px 10px;
+    background: white;
+    color: var(--tinta);
+    font-size: 15px;
+    border: 1px solid #b8bfca;
+    border-radius: 4px;
 }
 
 input:focus,
-select:focus,
-button:focus-visible,
-a:focus-visible {
-    outline: 3px solid #ffcf00;
+select:focus {
+    outline: 2px solid var(--azul);
+    border-color: var(--azul);
 }
 
+article input {
+    width: 64px;
+    margin: 0;
+    text-align: center;
+}
+
+input[type="radio"] {
+    accent-color: var(--azul);
+}
+
+form span {
+    color: var(--rojo-os);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Botones: azul normal, verde para aceptar, rojo para quitar */
 button,
 input[type="submit"],
 .boton {
-    padding: 8px 16px;
-    background-color: #0055bf;
+    padding: 9px 18px;
+    background: var(--azul);
     color: white;
-    font-weight: bold;
+    font-size: 15px;
+    font-weight: 600;
     border: none;
-    border-bottom: 4px solid #003a85;
-    border-radius: 6px;
+    border-radius: 4px;
     cursor: pointer;
 }
 
 button:hover,
 input[type="submit"]:hover,
 .boton:hover {
-    background-color: #006be8;
+    background: var(--azul-os);
 }
 
-button:active {
-    transform: translateY(2px);
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 2px;
 }
 
 button[name="comprar"],
-button[name="finalizar"] {
-    background-color: #00852b;
-    border-bottom-color: #005c1e;
+button[name="finalizar"],
+button[name="guardar"] {
+    background: var(--verde);
+}
+
+button[name="comprar"]:hover,
+button[name="finalizar"]:hover,
+button[name="guardar"]:hover {
+    background: var(--verde-os);
 }
 
 button[name="quitar"],
-button[name="borrar_filtro"] {
-    background-color: #6b7a87;
-    border-bottom-color: #4a5661;
+button[name="borrar_filtro"],
+button[name="confirmar"] {
+    background: var(--rojo);
 }
 
-.boton a {
+button[name="quitar"]:hover,
+button[name="borrar_filtro"]:hover,
+button[name="confirmar"]:hover {
+    background: var(--rojo-os);
+}
+
+.boton a,
+.boton a:hover {
     color: white;
 }
 
@@ -281,53 +403,347 @@ button[name="borrar_filtro"] {
     width: 100%;
 }
 
-/* ===== Tablas ===== */
+/* ===== 6. Tablas ===== */
 table {
     width: 100%;
-    margin: 14px 0;
+    margin: 16px 0;
     border-collapse: collapse;
-    background-color: white;
+    background: white;
+    border: 1px solid var(--linea);
 }
 
 th {
-    padding: 10px;
-    background-color: #1b2a34;
+    padding: 11px 12px;
+    background: var(--marino);
     color: white;
+    font-weight: 600;
     text-align: left;
 }
 
 td {
-    padding: 10px;
-    border-bottom: 1px solid #d5dce3;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--linea);
 }
 
 tr:hover td {
-    background-color: #fff4bf;
+    background: #eef3fb;
 }
 
+/* Acciones de cada fila */
 td a {
-    margin-right: 10px;
+    display: inline-block;
+    margin: 2px 4px 2px 0;
+    padding: 2px 10px;
+    font-size: 14px;
+    border: 1px solid var(--linea);
+    border-radius: 4px;
 }
 
-/* ===== Errores y pie ===== */
+td a:hover {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: white;
+    text-decoration: none;
+}
+
+/* ===== 7. Errores y pie ===== */
 .error {
-    padding: 10px;
-    margin: 8px 0;
-    background-color: #ffecec;
-    color: #9c0b0d;
-    border-left: 6px solid #d01012;
-    font-weight: bold;
+    margin: 10px 0;
+    padding: 12px 16px;
+    background: #fdecea;
+    color: var(--rojo-os);
+    font-weight: 600;
+    border-left: 4px solid var(--rojo);
 }
 
 footer {
-    margin-top: 30px;
-    padding: 14px;
-    background-color: #1b2a34;
+    margin-top: 32px;
+    padding: 16px;
+    background: var(--marino);
     color: white;
+    font-size: 14px;
     text-align: center;
-    border-radius: 6px;
+    border-radius: 0 0 6px 6px;
 }
 
 footer hr {
     display: none;
+}
+
+/* ===== 8. Pantallas pequeñas ===== */
+@media (max-width: 700px) {
+    #documento {
+        padding: 12px;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header #titulo {
+        font-size: 26px;
+    }
+
+    #barraMenu ul {
+        justify-content: center;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* ==========================================================
+   9. Detalles de ladrillo
+   ========================================================== */
+
+/* Tacos encima de la cabecera */
+header {
+    position: relative;
+    margin-top: 10px;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 100%;
+    height: 10px;
+    background: radial-gradient(circle at 50% 100%, var(--marino) 0 12px, transparent 13px) 0 0 / 44px 10px repeat-x;
+}
+
+/* Cuadradito rojo delante del título de página */
+h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h3::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #e0564b 0 5px, var(--rojo) 6px);
+    border-radius: 3px;
+}
+
+#barraMenu a:hover {
+    border-bottom-color: var(--amarillo);
+}
+
+/* Cada tarjeta lleva arriba una pieza de un color */
+article {
+    --pieza: #c4281c;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+article:nth-of-type(4n + 2) {
+    --pieza: var(--azul);
+}
+
+article:nth-of-type(4n + 3) {
+    --pieza: var(--amarillo);
+}
+
+article:nth-of-type(4n + 4) {
+    --pieza: var(--verde);
+}
+
+article::before {
+    content: "";
+    flex-shrink: 0;
+    height: 20px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0 5px, rgba(0, 0, 0, 0.18) 6px 7px, transparent 8px) 0 0 / 30px 20px repeat-x var(--pieza);
+}
+
+article:hover {
+    transform: translateY(-4px);
+}
+
+/* El precio, como una etiqueta amarilla */
+article>p:last-of-type {
+    align-self: flex-start;
+    padding: 0 14px;
+    background: var(--amarillo);
+    border-radius: 4px;
+}
+
+/* Botones con relieve que se hunden al pulsar */
+button,
+input[type="submit"],
+.boton {
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+button:active,
+input[type="submit"]:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* Franja de cuatro colores sobre el pie */
+footer {
+    border-top: 6px solid;
+    border-image: linear-gradient(to right, var(--rojo) 25%, var(--azul) 25% 50%, var(--amarillo) 50% 75%, var(--verde) 75%) 1;
+    border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+/* ==========================================================
+   10. Medidas comunes
+   ========================================================== */
+#documento {
+    max-width: 1100px;
+}
+
+h3 {
+    justify-content: center;
+}
+
+/* Todos los campos y botones miden lo mismo de alto */
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+button,
+.boton {
+    height: 40px;
+}
+
+/* ==========================================================
+   11. Formularios en horizontal y en vertical
+   ========================================================== */
+
+/* Filtros y demás formularios: en horizontal */
+form:not(article form) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+form:not(article form) br {
+    display: none;
+}
+
+form:not(article form) input,
+form:not(article form) select {
+    width: auto;
+    margin: 0;
+}
+
+/* Solo guardar datos y login: en vertical, estrechos y centrados */
+form:has([name="guardar"], input[type="password"]) {
+    display: block;
+    max-width: 600px;
+    margin: 16px auto;
+}
+
+form:has([name="guardar"], input[type="password"]) br {
+    display: inline;
+}
+
+form:has([name="guardar"], input[type="password"]) label {
+    display: block;
+    margin-top: 8px;
+}
+
+form:has([name="guardar"], input[type="password"]) input:not([type="radio"]):not([type="checkbox"]):not([type="submit"]),
+form:has([name="guardar"], input[type="password"]) select {
+    display: block;
+    width: 100%;
+}
+
+/* El filtro entero en una sola línea (en pantallas grandes) */
+@media (min-width: 701px) {
+    form:not(article form):not(:has([name="guardar"], input[type="password"])) {
+        flex-wrap: nowrap;
+    }
+
+    form:not(article form):not(:has([name="guardar"], input[type="password"]))>div,
+    form:not(article form):not(:has([name="guardar"], input[type="password"]))>p,
+    form:not(article form):not(:has([name="guardar"], input[type="password"]))>fieldset {
+        display: contents;
+    }
+
+    form:not(article form):not(:has([name="guardar"], input[type="password"])) .for_texto,
+    form:not(article form):not(:has([name="guardar"], input[type="password"])) select {
+        width: auto;
+        min-width: 0;
+    }
+
+    form:not(article form):not(:has([name="guardar"], input[type="password"])) label,
+    form:not(article form):not(:has([name="guardar"], input[type="password"])) button,
+    form:not(article form):not(:has([name="guardar"], input[type="password"])) input[type="submit"] {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}
+
+/* Los desplegables no se encogen; si falta sitio, encogen las cajas de texto */
+@media (min-width: 701px) {
+    form:not(article form):not(:has([name="guardar"], input[type="password"])) select {
+        flex-shrink: 0;
+        min-width: 140px;
+    }
+
+    form:not(article form):not(:has([name="guardar"], input[type="password"])) input:not([type="submit"]) {
+        min-width: 0;
+    }
+}
+
+/* ==========================================================
+   12. Páginas de usuarios
+   ========================================================== */
+
+/* Nuevo y modificar: en vertical y centrados */
+form:has([name="anadir"], [name="modificar"]) {
+    display: block;
+    max-width: 600px;
+    margin: 16px auto;
+}
+
+form:has([name="anadir"], [name="modificar"]) label {
+    display: block;
+    margin-top: 10px;
+}
+
+form:has([name="anadir"], [name="modificar"]) input:not([type="radio"]):not([type="checkbox"]):not([type="submit"]),
+form:has([name="anadir"], [name="modificar"]) select {
+    display: block;
+    width: 100%;
+}
+
+/* Ver y borrar (campos de solo lectura) */
+#documento>div:has(>label) {
+    max-width: 600px;
+    margin: 16px auto;
+}
+
+#documento>div:has(>label)>input {
+    display: block;
+    width: 100%;
+}
+
+#documento>div:has(>label)>br {
+    display: none;
+}
+
+#documento>div:has(>label)>label {
+    display: block;
+    margin-top: 10px;
+}
+
+/* Frase de bienvenida */
+h3+p {
+    text-align: center;
+    font-size: 18px;
+    color: var(--gris);
 }

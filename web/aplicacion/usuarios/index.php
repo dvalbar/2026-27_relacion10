@@ -15,9 +15,6 @@ if (!$acceso->puedePermiso(10)) {
     exit;
 }
 
-// Array con errores del formulario
-$arrayErrores = [];
-
 // Array con datos para mantener lo escrito en el formulario
 $arrayDatosForm = [
     "nick" => "",
@@ -48,8 +45,6 @@ $columnasOrden = [
     "borrado" => "Borrado",
     "foto" => "Foto",
 ];
-
-$ordenar = "";
 
 // Miro si hay filtrado
 if (isset($_POST["filtrado"])) {
@@ -119,20 +114,17 @@ while ($fila = mysqli_fetch_assoc($consulta)) {
     $fila["enlace"] =
         "<a href=\"verUsuario.php?cod_usuario={$fila["cod_usuario"]}\">" .
         "<img src=\"/imagenes/24x24/ver.png\" alt=\"Ver\">" .
-        "</a> ";
+        "</a> " .
 
-    if ($acceso->puedePermiso(3)) {
         // Modificar usuario
-        $fila["enlace"] .=
-            "<a href=\"modificarUsuario.php?cod_usuario={$fila["cod_usuario"]}\">" .
-            "<img src=\"/imagenes/24x24/modificar.png\" alt=\"Modificar\">" .
-            "</a> " .
+        "<a href=\"modificarUsuario.php?cod_usuario={$fila["cod_usuario"]}\">" .
+        "<img src=\"/imagenes/24x24/modificar.png\" alt=\"Modificar\">" .
+        "</a> " .
 
-            // Borrar usuario
-            "<a href=\"borrarUsuario.php?cod_usuario={$fila["cod_usuario"]}\">" .
-            "<img src=\"/imagenes/24x24/borrar.png\" alt=\"Borrar\">" .
-            "</a>";
-    }
+        // Borrar usuario
+        "<a href=\"borrarUsuario.php?cod_usuario={$fila["cod_usuario"]}\">" .
+        "<img src=\"/imagenes/24x24/borrar.png\" alt=\"Borrar\">" .
+        "</a>";
 
     $filas[] = $fila; // Guardar cada fila de la tabla
 }
@@ -152,11 +144,11 @@ $barraUbi =
     ];
 
 // Dibuja la plantilla de la vista
-inicioCabecera("TABLA USUARIOS");
+inicioCabecera("USUARIOS");
 cabecera();
 finCabecera();
-inicioCuerpo("TABLA USUARIOS", $barraUbi);
-cuerpo($filas, $acceso, $columnasOrden, $sentOrder, $arrayDatosForm); // Llamo a la vista
+inicioCuerpo("USUARIOS", $barraUbi);
+cuerpo($filas, $columnasOrden, $sentOrder, $arrayDatosForm); // Llamo a la vista
 finCuerpo();
 // **********************************************************
 
@@ -165,11 +157,11 @@ finCuerpo();
 function cabecera() {}
 
 // Vista
-function cuerpo(array $filas, Acceso $acceso, array $columnasOrden, string $ordenActual, array $datos) // Añadir aqui las variables
+function cuerpo(array $filas, array $columnasOrden, string $ordenActual, array $datos)
 {
 ?>
     <br>
-    <h3>Tabla Usuarios.</h3>
+    <h3>Usuarios</h3>
     <form action="" method="POST">
         <label for="nick">Nick:</label>
         <input type="text" id="nick" name="nick" value="<?php echo htmlspecialchars($datos["nick"]); ?>">
@@ -203,12 +195,8 @@ function cuerpo(array $filas, Acceso $acceso, array $columnasOrden, string $orde
     tablaUsuarios($filas);
     ?>
     <br>
-
-    <?php
-    // Solo si tiene el permiso 3 puede añadir nuevos usuarios
-    if ($acceso->puedePermiso(3)) {
-        echo '<a href="nuevoUsuario.php">Nuevo Usuario</a>' . PHP_EOL;
-    }
+    <a href="nuevoUsuario.php">Nuevo Usuario</a>
+<?php
 }
 
 // Aqui escribiremos las funciones
@@ -224,7 +212,7 @@ function cuerpo(array $filas, Acceso $acceso, array $columnasOrden, string $orde
  */
 function tablaUsuarios(array $filas)
 {
-    ?>
+?>
     <table class="tabla">
         <thead>
             <tr>
